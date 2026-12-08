@@ -68,7 +68,18 @@ def remove_changes_with_same_old_and_new_value():
 
         changes_file.write_text(json.dumps(changes, indent=2))
 
+def find_namespace_leftovers():
+    files = list(accepted_cases.iterdir())
+    files.sort()
+    for file in files:
+        changes_file = Path(file / Path("changes_" + str(file.stem) + ".json"))
+        changes_content = changes_file.read_text()
+
+        if bool(re.search("http", changes_content)):
+            print(f"Namespace leftover at {file}")
+
 if __name__ == "__main__":
     # move_files()
     #flag_potential_errors()
-    remove_changes_with_same_old_and_new_value()
+    #remove_changes_with_same_old_and_new_value()
+    find_namespace_leftovers()
