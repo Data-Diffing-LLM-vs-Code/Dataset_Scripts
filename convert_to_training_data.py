@@ -4,7 +4,7 @@ from pathlib import Path
 cases_dir = Path("samples/postprocessing/accepted_cases")
 output_path = Path("samples/final_training_data/training.jsonl")
 
-system_prompt = "Compare the following XML documents and return a JSON array of changes."
+system_prompt = "Compare the following two XML documents and return a JSON array of changes."
 
 with output_path.open("w", encoding="utf-8") as output:
     for case in sorted(cases_dir.iterdir()):
@@ -14,7 +14,7 @@ with output_path.open("w", encoding="utf-8") as output:
         case_id = case.name
         xml_a = case / f"{case_id}_a.xml"
         xml_b = case / f"{case_id}_b.xml"
-        changes_file = case / f"changes_{case_id}.json"
+        changes_file = case / f"{case_id}_changes.json"
 
         changes = json.loads(changes_file.read_text(encoding="utf-8"))
         if not isinstance(changes, list):
